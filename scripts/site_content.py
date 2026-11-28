@@ -12,6 +12,7 @@ def icon(name: str) -> str:
         "home": '<path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3Z"/>',
         "music": '<path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="3"/><ellipse cx="18" cy="16" rx="3" ry="3"/>',
         "chat": '<path d="M21 11a9 9 0 0 1-9 9H4l-2 2V11a9 9 0 0 1 19 0Z"/><path d="M7 10h10M7 14h6"/>',
+        "brain": '<path d="M12 5a3 3 0 0 0-5.8-1A4 4 0 0 0 3.5 10a3.5 3.5 0 0 0 .8 6 4 4 0 0 0 7.7 2.5V5Z"/><path d="M12 5a3 3 0 0 1 5.8-1 4 4 0 0 1 2.7 6 3.5 3.5 0 0 1-.8 6 4 4 0 0 1-7.7 2.5M6.2 4c-.4 1.8.4 3.3 2 4m9.6-4c.4 1.8-.4 3.3-2 4M4.3 16c.3-1.5 1.3-2.5 3-2.7m12.4 2.7c-.3-1.5-1.3-2.5-3-2.7"/>',
         "lock": '<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
         "code": '<path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/>',
         "spark": '<path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>',
@@ -56,7 +57,7 @@ def render_home_body(release: dict[str, str]) -> str:
         <div class="action-row"><a class="button button-primary" href="#get-started">{icon('download')}Get Tater</a><a class="button button-outline" href="#meet-tater">Meet your new spud</a></div>
         <div class="welcome-notes"><span>{icon('code')}Open source</span><span>{icon('home')}Self-hosted</span><span>{icon('spark')}Made to be yours</span></div>
       </div>
-      <div class="welcome-art"><div class="tater-orbit" aria-hidden="true"></div><span class="art-spark spark-one" aria-hidden="true">✳</span><span class="art-spark spark-two" aria-hidden="true">✦</span>
+      <div class="welcome-art"><div class="tater-orbit" aria-hidden="true"></div><span class="art-accent art-chat" aria-hidden="true">{icon('chat')}</span><span class="art-accent art-brain" aria-hidden="true">{icon('brain')}</span>
         <img class="welcome-mascot" src="assets/images/tater-mascot-wave.png" alt="Tater, a smiling potato robot with orange headphones, waving hello" width="1024" height="1536" fetchpriority="high">
         <div class="hello-sticker">Oh, hey there!<span>Your new favorite spud.</span></div>
       </div>

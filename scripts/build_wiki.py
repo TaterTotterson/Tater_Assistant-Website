@@ -2577,6 +2577,7 @@ def escape(text: Any) -> str:
 
 def page_template(*, title: str, description: str, body: str, depth: int, nav_key: str) -> str:
     base = prefix(depth)
+    refresh_revision = "20261128-2" if nav_key == "home" else "20261128"
     links = [
         ("install", "Get Tater", f"{base}install/index.html"),
         ("satellites", "Satellites", f"{base}satellites/index.html"),
@@ -2614,7 +2615,7 @@ def page_template(*, title: str, description: str, body: str, depth: int, nav_ke
           <link rel="icon" href="{base}assets/images/tater-logo-primary.png">
           <link rel="preload" href="{base}assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
           <link rel="stylesheet" href="{base}assets/site.css?v=20261122">
-          <link rel="stylesheet" href="{base}assets/refresh.css?v=20261128">
+          <link rel="stylesheet" href="{base}assets/refresh.css?v={refresh_revision}">
           <script src="{base}assets/site.js?v=20261122" defer></script>
         </head>
         <body data-page="{escape(nav_key)}">

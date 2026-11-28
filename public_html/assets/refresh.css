@@ -86,9 +86,10 @@ body[data-page="home"] .page-main { display: block; }
 .tater-orbit { position: absolute; width: 570px; height: 570px; top: 6px; left: -3px; border-radius: 50%; background: #ff7417; box-shadow: 0 0 0 22px #ff74170a, 0 0 0 44px #ff741706; transform: rotate(-15deg); }
 .tater-orbit::after { content: ""; position: absolute; inset: 17px; border: 1px dashed #9e360080; border-radius: 50%; }
 .welcome-mascot { position: absolute; z-index: 1; width: 405px; max-width: none; height: 608px; object-fit: contain; top: -48px; left: 49px; transform: rotate(6deg); filter: drop-shadow(12px 12px 0 #9e360040); }
-.art-spark { position: absolute; color: var(--text); line-height: 1; z-index: 2; }
-.spark-one { top: 60px; left: -14px; font-size: 4.5rem; transform: rotate(15deg); }
-.spark-two { right: -2px; bottom: 92px; font-size: 3.5rem; }
+.art-accent { position: absolute; aspect-ratio: 1; color: var(--text); z-index: 2; }
+.art-accent .ui-icon { display: block; width: 100%; height: 100%; stroke-width: 1.5; }
+.art-chat { top: 66px; left: -4px; width: 58px; transform: rotate(-12deg); }
+.art-brain { right: 0; bottom: 96px; width: 53px; transform: rotate(13deg); }
 .hello-sticker { position: absolute; z-index: 3; top: 335px; left: -3px; padding: .85rem 1.5rem; border: 2px solid #fff3df; border-radius: 17px; color: #2c251e; background: #fff1d8; box-shadow: 4px 5px 0 #00000020; font-size: 1.4rem; font-weight: 1000; transform: rotate(-9deg); }
 .hello-sticker span { display: block; font-size: .8rem; font-weight: 800; }
 .values-strip { position: relative; display: flex; align-items: center; justify-content: space-evenly; gap: 2rem; padding: 1.1rem 0; margin: 0 calc((1160px - 100vw) / 2); background: var(--accent); color: #332315; transform: rotate(-1.7deg); }
@@ -269,8 +270,8 @@ body[data-page="install"] .setup-picker { margin-top: 0; }
   .tater-orbit { width: 430px; height: 430px; top: 40px; }
   .welcome-notes { gap: .75rem; flex-wrap: wrap; }
   .hello-sticker { top: 340px; font-size: 1.2rem; left: -12px; }
-  .spark-one { top: 50px; font-size: 3.5rem; }
-  .spark-two { right: 0; bottom: 85px; }
+  .art-chat { top: 55px; width: 48px; }
+  .art-brain { bottom: 85px; width: 44px; }
   .welcome .action-row { align-items: flex-start; flex-direction: column; }
   .meet-section { gap: 2rem; }
   .demo-tab { font-size: .8125rem; gap: .3rem; }
@@ -307,8 +308,8 @@ body[data-page="install"] .setup-picker { margin-top: 0; }
   .tater-orbit { top: 42px; left: calc(50% - 200px); width: 400px; height: 400px; }
   .welcome-mascot { left: calc(50% - 150px); top: -4px; width: 300px; height: 450px; }
   .hello-sticker { top: 282px; left: -1px; }
-  .spark-one { top: 65px; left: 5px; }
-  .spark-two { right: 0; bottom: 50px; }
+  .art-chat { top: 65px; left: 5px; }
+  .art-brain { bottom: 50px; }
   .values-strip { margin-inline: -1.25rem; gap: 1rem; padding: 1rem; justify-content: space-around; }
   .values-strip p { font-size: .875rem; }
   .values-strip p:nth-of-type(3), .values-strip span:last-child { display: none; }
