@@ -10,7 +10,15 @@ from pathlib import Path
 from typing import Any
 
 from mirror_latest_firmware import mirror_latest_firmware
-from site_content import icon, render_docs_body, render_home_body, render_install_body, render_little_spud_body
+from site_content import (
+    ANDROID_STORE_URL,
+    IOS_STORE_URL,
+    icon,
+    render_docs_body,
+    render_home_body,
+    render_install_body,
+    render_mobile_app_body,
+)
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -2606,7 +2614,7 @@ def page_template(*, title: str, description: str, body: str, depth: int, nav_ke
           <link rel="icon" href="{base}assets/images/tater-logo-primary.png">
           <link rel="preload" href="{base}assets/fonts/nunito-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
           <link rel="stylesheet" href="{base}assets/site.css?v=20261122">
-          <link rel="stylesheet" href="{base}assets/refresh.css?v=20261122">
+          <link rel="stylesheet" href="{base}assets/refresh.css?v=20261128">
           <script src="{base}assets/site.js?v=20261122" defer></script>
         </head>
         <body data-page="{escape(nav_key)}">
@@ -2619,8 +2627,8 @@ def page_template(*, title: str, description: str, body: str, depth: int, nav_ke
             </header>
             <main class="page-main" id="main-content" tabindex="-1">{breadcrumb}{body}</main>
             <footer class="page-footer">
-              <div class="footer-main"><div class="footer-brand"><a class="footer-logo" href="{base}index.html" aria-label="Tater Assistant home"><img src="{base}assets/images/tater-logo-primary.png" alt="Tater" width="1535" height="1024" loading="lazy"></a><p>Homegrown AI.<br>Extra personality.</p></div><div class="footer-column"><h2>Get growing</h2><a href="{base}install/index.html">Get Tater</a><a href="{base}satellites/index.html">Voice satellites</a><a href="{base}little-spud/index.html">Little Spud</a></div><div class="footer-column"><h2>A little guidance</h2>{guides}</div><div class="footer-column"><h2>Say hello</h2><a href="https://github.com/TaterTotterson/Tater">GitHub</a><a href="https://github.com/TaterTotterson/Tater/issues">Ideas &amp; issues</a><a href="mailto:tater@tatertottersonai.com">Contact us</a></div></div>
-              <div class="footer-bottom"><p>A little spud. A world of possibilities.</p><a href="{base}privacy/little-spud/index.html">Little Spud privacy</a><a href="#">Back to top</a></div>
+              <div class="footer-main"><div class="footer-brand"><a class="footer-logo" href="{base}index.html" aria-label="Tater Assistant home"><img src="{base}assets/images/tater-logo-primary.png" alt="Tater" width="1535" height="1024" loading="lazy"></a><p>Homegrown AI.<br>Extra personality.</p></div><div class="footer-column"><h2>Get growing</h2><a href="{base}install/index.html">Get Tater</a><a href="{base}satellites/index.html">Voice satellites</a><a href="{base}mobile/index.html">Tater Assistant mobile app</a></div><div class="footer-column"><h2>A little guidance</h2>{guides}</div><div class="footer-column"><h2>Say hello</h2><a href="https://github.com/TaterTotterson/Tater">GitHub</a><a href="https://github.com/TaterTotterson/Tater/issues">Ideas &amp; issues</a><a href="mailto:tater@tatertottersonai.com">Contact us</a></div></div>
+              <div class="footer-bottom"><p>Small spud. Big possibilities.</p><a href="{base}privacy/mobile/index.html">Mobile app privacy</a><a href="#">Back to top</a></div>
             </footer>
           </div>
         </body>
@@ -2735,7 +2743,13 @@ def render_platform_badges(platforms: list[str]) -> str:
     visible_platforms = clean_platforms(platforms)
     if not visible_platforms:
         return '<span class="chip">No portals listed</span>'
-    return "".join(chip(PLATFORM_META.get(name, {"label": name.replace("_", " ").title()})["label"]) for name in visible_platforms)
+
+    def display_name(name: str) -> str:
+        if name == "little_spud":  # Keep the runtime and filter ID unchanged.
+            return "Tater Assistant mobile app"
+        return PLATFORM_META.get(name, {"label": name.replace("_", " ").title()})["label"]
+
+    return "".join(chip(display_name(name)) for name in visible_platforms)
 
 
 def platform_settings_chip(platform: dict[str, Any]) -> str:
@@ -2883,13 +2897,13 @@ def render_docs_page() -> str:
     )
 
 
-def render_little_spud_page() -> str:
+def render_mobile_app_page() -> str:
     return page_template(
-        title="Tater Assistant | Little Spud",
-        description="Meet Little Spud, the iPhone, iPad, and Android companion for your own Tater assistant. Chat, voice, music, and home controls, close by.",
-        body=render_little_spud_body(),
+        title="Tater Assistant | Mobile App",
+        description="Get Tater Assistant for iPhone, iPad, and Android. Chat with your self-hosted Tater, check your Home Brief, control rooms, and play music.",
+        body=render_mobile_app_body(),
         depth=1,
-        nav_key="little-spud",
+        nav_key="mobile",
     )
 
 
@@ -3240,18 +3254,18 @@ def render_usb_flasher_page() -> str:
     )
 
 
-def render_little_spud_privacy_page() -> str:
+def render_mobile_privacy_page() -> str:
     body = """
     <section class="hero hero-subpage">
       <div class="hero-copy">
-        <span class="eyebrow">Little Spud</span>
+        <span class="eyebrow">Tater Assistant mobile app</span>
         <h1>Privacy Policy</h1>
         <p>
-          Little Spud is a companion app for Tater, a local-first assistant platform.
+          Tater Assistant is a mobile companion for Tater, a local-first assistant platform.
           It is designed to connect to a Tater instance that you control.
         </p>
         <div class="chip-row">
-          <span class="chip">No Little Spud cloud</span>
+          <span class="chip">No hosted account</span>
           <span class="chip">No ads</span>
           <span class="chip">No third-party tracking</span>
           <span class="chip">Local-first</span>
@@ -3260,7 +3274,7 @@ def render_little_spud_privacy_page() -> str:
       <aside class="panel hero-panel">
         <span class="eyebrow">Effective date</span>
         <h2>August 23, 2026</h2>
-        <p>This policy covers the Little Spud app for iOS, iPadOS, and Android.</p>
+        <p>This policy covers the Tater Assistant app for iOS, iPadOS, and Android.</p>
       </aside>
     </section>
 
@@ -3270,7 +3284,7 @@ def render_little_spud_privacy_page() -> str:
           <span class="eyebrow">Data we do not collect</span>
           <h2>No cloud account, ads, or analytics.</h2>
           <p>
-            Little Spud does not operate a Little Spud cloud account service,
+            Tater Assistant does not operate a hosted account service,
             advertising system, analytics service, or third-party tracking system.
           </p>
         </article>
@@ -3278,7 +3292,7 @@ def render_little_spud_privacy_page() -> str:
           <span class="eyebrow">On-device storage</span>
           <h2>Settings stay on your device.</h2>
           <p>
-            Little Spud stores app settings on your device, including preferences
+            The app stores settings on your device, including preferences
             such as notification and TTS settings. Pairing tokens for your Tater
             instance are stored using secure operating-system storage. Recent chat
             messages may be stored locally so the app can show conversation history.
@@ -3294,7 +3308,7 @@ def render_little_spud_privacy_page() -> str:
         <p>
           If you enable push notifications, Apple Push Notification service on
           iOS and iPadOS or Firebase Cloud Messaging on Android can deliver a
-          wake-up notification. Little Spud then retrieves the alert details from
+          wake-up notification. The app then retrieves the alert details from
           your paired Tater instance. Push registration tokens are used only to
           route those notifications and are not used for advertising or tracking.
         </p>
@@ -3306,15 +3320,15 @@ def render_little_spud_privacy_page() -> str:
         <span class="eyebrow">Your Tater</span>
         <h2>Messages go to the Tater URLs you configure.</h2>
         <p>
-          When you pair Little Spud with Tater, the app sends messages directly
+          When you pair the app with Tater, it sends messages directly
           to the Tater URLs you configure. Depending on what you choose to do in
           the app, this may include chat text, voice input audio, voice transcripts,
           selected media, device name, user name, and app status information needed
           for pairing, notifications, and sync.
         </p>
         <p>
-          This data is sent to your configured Tater instance, not to a Little Spud
-          cloud service.
+          This data is sent to your configured Tater instance, not to a
+          cloud service operated by the app developer.
         </p>
       </article>
     </section>
@@ -3322,7 +3336,7 @@ def render_little_spud_privacy_page() -> str:
     <section class="section">
       <div class="section-head">
         <span class="eyebrow">Permissions</span>
-        <h2>Little Spud asks only for the device access needed for app features.</h2>
+        <h2>Tater Assistant asks only for the device access needed for app features.</h2>
       </div>
       <div class="grid grid-3">
         <article class="feature-card">
@@ -3358,7 +3372,7 @@ def render_little_spud_privacy_page() -> str:
           <span class="eyebrow">Demo mode</span>
           <h2>Demo mode runs locally.</h2>
           <p>
-            Little Spud includes a local demo mode so users can preview the app
+            Tater Assistant includes a local demo mode so users can preview the app
             before pairing with Tater. Demo mode runs on the device and does not
             connect to a private Tater server.
           </p>
@@ -3368,15 +3382,15 @@ def render_little_spud_privacy_page() -> str:
           <h2>Privacy questions</h2>
           <p>
             For support or privacy questions, contact
-            <a class="chip-link" href="mailto:tater@tatertottersonai.com?subject=Little%20Spud%20privacy">tater@tatertottersonai.com</a>.
+            <a class="chip-link" href="mailto:tater@tatertottersonai.com?subject=Tater%20Assistant%20app%20privacy">tater@tatertottersonai.com</a>.
           </p>
         </article>
       </div>
     </section>
     """
     return page_template(
-        title="Little Spud Privacy Policy | Tater Assistant",
-        description="Privacy policy for the Little Spud companion app for Tater Assistant.",
+        title="Tater Assistant | Mobile App Privacy Policy",
+        description="Privacy policy for the Tater Assistant mobile app for iOS, iPadOS, and Android.",
         body=body,
         depth=2,
         nav_key="privacy",
@@ -3564,22 +3578,22 @@ def render_llms_page() -> str:
 
 
 def render_spud_hub_page() -> str:
-    body = """
+    body = f"""
     <section class="hero hero-subpage hero-plugin">
       <div class="hero-copy">
         <span class="eyebrow">Spud Link</span>
         <h1>Spud Hub links Tater nodes with a native Tater protocol.</h1>
         <p>
           Spud Hub lets one full Tater install become the main model and tool server for paired Spudlets
-          and Little Spud clients. Pairing uses a QR code or manual sync code, then each linked device
-          receives a saved node token for native Tater API calls.
+          and Tater Assistant mobile clients. Pairing uses a QR code or a manual sync code, depending
+          on the client. Each linked device receives a saved node token for native Tater API calls.
         </p>
         <div class="chip-row">
           <span class="chip">QR pairing</span>
           <span class="chip">Manual code</span>
           <span class="chip">Native Tater API</span>
           <span class="chip">Spudlet</span>
-          <span class="chip">Little Spud</span>
+          <span class="chip">Tater Assistant app</span>
         </div>
       </div>
       <aside class="panel hero-panel mascot-panel">
@@ -3592,12 +3606,12 @@ def render_spud_hub_page() -> str:
       </aside>
     </section>
 
-    <section class="app-store-banner" aria-label="Little Spud app">
+    <section class="app-store-banner" aria-label="Tater Assistant mobile app">
       <div class="app-store-copy">
-        <span class="eyebrow">Little Spud app</span>
+        <span class="eyebrow">Tater Assistant mobile app</span>
         <h2>Take your Tater with you on iPhone, iPad, and Android.</h2>
         <p>
-          Little Spud pairs to Spud Hub with a QR code, keeps home and away Tater URLs,
+          The app pairs to Spud Hub with a QR code, keeps home and away Tater URLs,
           streams tool progress, controls Home and Music Core, shows notification
           snapshots and full-screen video, and uses the Hub's voice settings for STT,
           TTS, notifications, and follow-up mic behavior.
@@ -3606,21 +3620,21 @@ def render_spud_hub_page() -> str:
           <span class="chip">iOS + Android</span>
           <span class="chip">QR pairing</span>
           <span class="chip">Home + Music</span>
-          <span class="chip">No Little Spud cloud</span>
+          <span class="chip">No hosted account</span>
         </div>
       </div>
       <div class="app-store-actions">
         <div class="store-button-row">
-          <a class="store-badge store-badge-apple" href="https://apps.apple.com/app/little-spud/id6781400718" target="_blank" rel="noreferrer" aria-label="Download Little Spud on the App Store">
+          <a class="store-badge store-badge-apple" href="{IOS_STORE_URL}" target="_blank" rel="noreferrer" aria-label="Download Tater Assistant on the App Store">
             <span class="store-badge-platform" aria-hidden="true">iOS</span>
             <span class="store-badge-copy"><small>Download on the</small><strong>App Store</strong></span>
           </a>
-          <a class="store-badge store-badge-play" href="https://play.google.com/store/apps/details?id=com.tatertotterson.littlespud.android" target="_blank" rel="noreferrer" aria-label="Get Little Spud on Google Play">
+          <a class="store-badge store-badge-play" href="{ANDROID_STORE_URL}" target="_blank" rel="noreferrer" aria-label="Get Tater Assistant on Google Play">
             <span class="store-badge-platform" aria-hidden="true">Play</span>
             <span class="store-badge-copy"><small>Get it on</small><strong>Google Play</strong></span>
           </a>
         </div>
-        <a class="button button-ghost" href="../privacy/little-spud/index.html">Privacy policy</a>
+        <a class="button button-ghost" href="../privacy/mobile/index.html">Privacy policy</a>
       </div>
     </section>
 
@@ -3643,7 +3657,7 @@ def render_spud_hub_page() -> str:
         </article>
         <article class="tool-card">
           <div class="chip-row"><span class="chip">Light client</span><span class="chip">Hydra chat</span></div>
-          <h3>Little Spud</h3>
+          <h3>Tater Assistant mobile app</h3>
           <p>A lightweight chat client that sends user name and device name to the Hub, then receives native Tater chat events, tool notices, artifacts, TTS/STT behavior, and follow-up mic decisions.</p>
         </article>
       </div>
@@ -3668,7 +3682,7 @@ def render_spud_hub_page() -> str:
           <p>Spud Hub keeps a live list of linked nodes so operators can see what is connected and remove access when needed.</p>
           <ul class="stack-list">
             <li>Linked-node rows include role, node/device name, remote network information, last activity, and sanitized activity details.</li>
-            <li>Little Spud clients pass user and device information so history can be scoped like <code>little_spud:user:device</code> and mapped later in People.</li>
+            <li>The mobile app passes user and device information so the Hub can scope chat history and link it to People.</li>
             <li>The revoke button removes a node from the Hub. The client must pair again to regain access.</li>
             <li>Heartbeat calls let the Hub show connection/activity state even when the client is not actively chatting.</li>
           </ul>
@@ -3686,15 +3700,15 @@ def render_spud_hub_page() -> str:
         <table class="spec-table">
           <thead><tr><th>Endpoint</th><th>Used by</th><th>What it does</th></tr></thead>
           <tbody>
-            <tr><td><code>POST /api/spudlink/pairing-code</code></td><td>Hub WebUI</td><td>Creates a temporary pairing code plus QR payload for Spudlets and Little Spuds.</td></tr>
+            <tr><td><code>POST /api/spudlink/pairing-code</code></td><td>Hub WebUI</td><td>Creates a temporary pairing code and QR payload for Spudlets and mobile clients.</td></tr>
             <tr><td><code>POST /api/spudlink/pair</code></td><td>Clients</td><td>Exchanges the pairing code for a linked node record and node token.</td></tr>
             <tr><td><code>POST /api/spudlink/heartbeat</code></td><td>Clients</td><td>Updates device presence, role, metadata, and current activity on the Hub.</td></tr>
             <tr><td><code>POST /api/spudlink/v1/tater/llm</code></td><td>Spudlets</td><td>Runs native raw model calls on the Hub for a paired full Tater node.</td></tr>
-            <tr><td><code>POST /api/spudlink/v1/tater/chat</code></td><td>Little Spud</td><td>Streams Hydra chat events, tool notices, final text, artifacts, and follow-up decisions.</td></tr>
-            <tr><td><code>GET /api/spudlink/v1/history</code></td><td>Little Spud</td><td>Fetches scoped chat history and active-run state for reconnects.</td></tr>
-            <tr><td><code>POST /api/spudlink/v1/tts/speech</code></td><td>Little Spud</td><td>Uses the Hub's configured TTS voice to synthesize reply audio.</td></tr>
-            <tr><td><code>WS /api/spudlink/v1/stt/stream</code></td><td>Little Spud</td><td>Streams microphone audio to server-side STT with VAD-style turn ending.</td></tr>
-            <tr><td><code>GET /api/spudlink/v1/files/{file_id}</code></td><td>Little Spud</td><td>Serves generated images, videos, audio, and other returned artifacts to the paired client.</td></tr>
+            <tr><td><code>POST /api/spudlink/v1/tater/chat</code></td><td>Mobile app</td><td>Streams Hydra chat events, tool notices, final text, artifacts, and follow-up decisions.</td></tr>
+            <tr><td><code>GET /api/spudlink/v1/history</code></td><td>Mobile app</td><td>Fetches scoped chat history and active-run state for reconnects.</td></tr>
+            <tr><td><code>POST /api/spudlink/v1/tts/speech</code></td><td>Mobile app</td><td>Uses the Hub's configured TTS voice to synthesize reply audio.</td></tr>
+            <tr><td><code>WS /api/spudlink/v1/stt/stream</code></td><td>Mobile app</td><td>Streams microphone audio to server-side STT with VAD-style turn ending.</td></tr>
+            <tr><td><code>GET /api/spudlink/v1/files/{{file_id}}</code></td><td>Mobile app</td><td>Serves generated images, videos, audio, and other returned artifacts to the paired client.</td></tr>
           </tbody>
         </table>
       </div>
@@ -3714,14 +3728,14 @@ def render_spud_hub_page() -> str:
           </ul>
         </article>
         <article class="panel">
-          <span class="eyebrow">Little Spud experience</span>
+          <span class="eyebrow">Tater Assistant on mobile</span>
           <h2>Native chat with Tater-specific events</h2>
-          <p>Little Spud is designed as a lightweight client for phones, tablets, laptops, and future apps. It does not need to run Tater locally.</p>
+          <p>Tater Assistant runs on phones and tablets. It connects to your Tater instance without running the server on the device.</p>
           <ul class="stack-list">
             <li>Tool-call messages are streamed as soon as a tool starts, before the final answer.</li>
             <li>Generated images and media return as artifacts, so the client can display the file and then animate the reply text below it.</li>
             <li>TTS can use the Hub's configured voice, and STT can stream microphone audio to the Hub for transcription.</li>
-            <li>If the Hub decides the assistant should keep listening, it tells Little Spud to reopen the mic after the reply text and TTS playback finish.</li>
+            <li>If the Hub decides the assistant should keep listening, it tells the app to reopen the mic after the reply text and TTS playback finish.</li>
           </ul>
         </article>
       </div>
@@ -3741,7 +3755,7 @@ def render_spud_hub_page() -> str:
         <article class="tool-card">
           <div class="chip-row"><span class="chip">Remote</span><span class="chip">HTTPS</span></div>
           <h3>Reverse proxy and remote use</h3>
-          <p>If Little Spud is opened over HTTPS, the Hub URL should also be HTTPS. Put the Hub behind the same public HTTPS route or configure Public / LAN URL so QR payloads point at the reachable address.</p>
+          <p>Use HTTPS for public Hub routes. Configure the Public / LAN URL so pairing QR codes point to a reachable address.</p>
         </article>
       </div>
     </section>
@@ -3757,7 +3771,7 @@ def render_spud_hub_page() -> str:
     """
     return page_template(
         title="Tater Assistant | Spud Hub",
-        description="Spud Hub and Spud Link documentation for native Tater pairing, QR codes, Spudlets, Little Spud clients, node tokens, and native endpoints.",
+        description="Spud Hub and Spud Link documentation for pairing the Tater Assistant mobile app, linking Spudlets, and working with node tokens and native endpoints.",
         body=body,
         depth=1,
         nav_key="spud-hub",
@@ -5248,7 +5262,15 @@ def build() -> None:
     write_page(SITE_ROOT / "index.html", render_home_page(plugins, kernel_tools, portals, cores, integrations))
     write_page(SITE_ROOT / "install" / "index.html", render_install_index())
     write_page(SITE_ROOT / "docs" / "index.html", render_docs_page())
-    write_page(SITE_ROOT / "little-spud" / "index.html", render_little_spud_page())
+    write_page(SITE_ROOT / "mobile" / "index.html", render_mobile_app_page())
+    write_page(
+        SITE_ROOT / "little-spud" / "index.html",
+        render_redirect_page(
+            title="Tater Assistant mobile app",
+            target="../mobile/index.html",
+            label="The mobile app page",
+        ),
+    )
     write_page(SITE_ROOT / "satellites" / "index.html", render_satellites_page())
     write_page(SITE_ROOT / "usb-flasher" / "index.html", render_usb_flasher_page())
     write_page(SITE_ROOT / "portals" / "index.html", render_platforms_page(portals))
@@ -5279,12 +5301,20 @@ def build() -> None:
     write_page(
         SITE_ROOT / "privacy" / "index.html",
         render_redirect_page(
-            title="Little Spud privacy policy",
-            target="little-spud/index.html",
-            label="Little Spud privacy policy",
+            title="Tater Assistant mobile app privacy policy",
+            target="mobile/index.html",
+            label="The mobile app privacy policy",
         ),
     )
-    write_page(SITE_ROOT / "privacy" / "little-spud" / "index.html", render_little_spud_privacy_page())
+    write_page(
+        SITE_ROOT / "privacy" / "little-spud" / "index.html",
+        render_redirect_page(
+            title="Tater Assistant mobile app privacy policy",
+            target="../mobile/index.html",
+            label="The mobile app privacy policy",
+        ),
+    )
+    write_page(SITE_ROOT / "privacy" / "mobile" / "index.html", render_mobile_privacy_page())
     write_page(SITE_ROOT / "kernel-tools" / "index.html", render_kernel_page(kernel_tools))
     write_page(SITE_ROOT / "plugins" / "index.html", render_plugins_page(plugins))
 
